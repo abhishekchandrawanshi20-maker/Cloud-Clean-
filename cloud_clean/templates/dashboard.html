@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <h1>Dashboard</h1>
+  <form method="post" action="{{ url_for('scan') }}">
+    <button type="submit" class="btn" data-testid="scan-now-button">Scan Now</button>
+  </form>
+</div>
+
+<div class="hero-grid">
+  <section class="card quota-card">
+    <div class="card-head">
+      <h2>Storage used</h2>
+      <span class="muted small">of 100 MB quota</span>
+    </div>
+    <p class="quota-line">
+      <strong data-testid="storage-used-text">{{ s.used_bytes|bytes }}</strong>
+      <span class="muted small">({{ s.used_pct }}%)</span>
+    </p>
+    <div class="bar-track" role="progressbar" aria-valuenow="{{ s.used_pct }}"
+         aria-valuemin="0" aria-valuemax="100" data-testid="storage-bar">
+      <div class="bar-fill {{ 'warn' if s.used_pct >= 70 and s.used_pct < 90 else 'danger' if s.used_pct >= 90 else '' }}"
+           data-testid="storage-bar-fill" style="width: {{ s.used_pct }}%"></div>
+    </div>
+    <p class="muted small">
+      {{ s.free_bytes|bytes }} free
+      {% if s.recoverable_bytes %} · <span class="ok-text">{{ s.recoverable_bytes|bytes }} recoverable</span>{% endif %}
+    </p>
+    <p class="muted small" data-testid="last-scan-time">
+      {% if s.last_scan %}Last scan: {{ s.last_scan }}{% else %}No scan yet — click "Scan Now".{% endif %}
+    </p>
+  </section>
+
+  <section class="card scan-card">
+    <h2>Clean up your cloud</h2>
+    <p>Scan <code>cloud_storage/</code> to find duplicate copies, large files, old files and junk.</p>
+    <p class="muted small">A scan hashes every file with SHA-256 and rebuilds the report. Nothing is deleted — cleaned files always go to Trash first, so you can restore them.</p>
+  </section>
+</div>
+
+<div class="stat-grid">
+  <a class="card stat" href="{{ url_for('files_page', f='all') }}" data-testid="stat-files-scanned">
+    <span class="stat-num">{{ s.total_files }}</span>
+    <span class="stat-label">Files scanned</span>
+  </a>
+  <a class="card stat" href="{{ url_for('files_page', f='duplicates') }}" data-testid="stat-duplicate-copies">
+    <span class="stat-num">{{ s.duplicate_copies }}</span>
+    <span class="stat-label">Duplicate copies</span>
+  </a>
+  <a class="card stat" href="{{ url_for('files_page', f='junk') }}" data-testid="stat-junk-files">
+    <span class="stat-num">{{ s.junk_files }}</span>
+    <span class="stat-label">Junk files</span>
+  </a>
+  <a class="card stat" href="{{ url_for('files_page', f='duplicates') }}" data-testid="stat-recoverable-space">
+    <span class="stat-num">{{ s.recoverable_bytes|bytes }}</span>
+    <span class="stat-label">Can be recovered</span>
+  </a>
+</div>
+
+<div class="breakdown-grid">
+  <section class="card">
+    <div class="card-head"><h2>Storage by file type</h2></div>
+    {% if s.by_type %}
+    <table class="plain-table" data-testid="by-type-table">
+      <thead><tr><th>Type</th><th>Files</th><th>Size</th><th></th></tr></thead>
+      <tbody>
+        {% for t in s.by_type %}
+        <tr>
+          <td class="type-cell">{{ t.type }}</td>
+          <td>{{ t.count }}</td>
+          <td>{{ t.size|bytes }}</td>
+          <td class="bar-cell">
+            <div class="mini-track"><div class="mini-fill" style="width: {{ (t.size * 100 / s.used_bytes) if s.used_bytes else 0 }}%"></div></div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="muted">Run a scan to see the report.</p>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Recoverable space</h2></div>
+    <table class="plain-table">
+      <tbody>
+        <tr><td>Duplicate copies</td><td>{{ s.duplicate_copies }} files</td><td>{{ s.duplicate_bytes|bytes }}</td></tr>
+        <tr><td>Junk files</td><td>{{ s.junk_files }} files</td><td>{{ s.junk_bytes|bytes }}</td></tr>
+        <tr class="total-row"><td>Total recoverable</td><td></td><td class="ok-text">{{ s.recoverable_bytes|bytes }}</td></tr>
+      </tbody>
+    </table>
+    <p class="muted small">Open Duplicates or Junk Files in the sidebar — the extra copies are pre-selected there, so one click moves them to Trash.</p>
+  </section>
+</div>
+{% endblock %}

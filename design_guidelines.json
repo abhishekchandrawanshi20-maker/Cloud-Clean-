@@ -1,0 +1,238 @@
+{
+  "project_name": "Cloud Clean",
+  "project_type": "Minor Project CS-508 Cloud File Manager & Storage Optimizer",
+  "design_intent": "Clean, minimal, institutional utility design for CS-508 Minor Project demo. Professional Navy (#14315C) top header with page context, light-blue soft navigational sidebar, crisp white card containers, rounded borders, clear Arial/sans hierarchy, and intuitive file-management micro-interactions.",
+  "theme": "light",
+  "colors": {
+    "surfaces": [
+      {
+        "name": "top_bar",
+        "kind": "solid",
+        "bg": "#14315C",
+        "on_bg": "#FFFFFF",
+        "on_bg_muted": "#BFDBFE",
+        "roles": {
+          "status_badge_bg": "#1E40AF",
+          "status_badge_text": "#E0E7FF",
+          "border": "#1E3A8A"
+        }
+      },
+      {
+        "name": "sidebar",
+        "kind": "solid",
+        "bg": "#EFF6FF",
+        "on_bg": "#1E293B",
+        "on_bg_muted": "#64748B",
+        "roles": {
+          "active_item_bg": "#DBEAFE",
+          "active_item_text": "#14315C",
+          "hover_item_bg": "#E2E8F0",
+          "border": "#BFDBFE"
+        }
+      },
+      {
+        "name": "page",
+        "kind": "solid",
+        "bg": "#F8FAFC",
+        "on_bg": "#0F172A",
+        "on_bg_muted": "#64748B",
+        "roles": {
+          "link": "#1D4ED8",
+          "border": "#E2E8F0"
+        }
+      },
+      {
+        "name": "card_panel",
+        "kind": "solid",
+        "bg": "#FFFFFF",
+        "on_bg": "#0F172A",
+        "on_bg_muted": "#64748B",
+        "roles": {
+          "border": "#E2E8F0",
+          "divider": "#F1F5F9",
+          "code_bg": "#F8FAFC"
+        }
+      },
+      {
+        "name": "selection_banner",
+        "kind": "solid",
+        "bg": "#FEF3C7",
+        "on_bg": "#92400E",
+        "on_bg_muted": "#B45309",
+        "roles": {
+          "border": "#FDE68A",
+          "action_btn_bg": "#DC2626",
+          "action_btn_text": "#FFFFFF"
+        }
+      },
+      {
+        "name": "badge_original",
+        "kind": "solid",
+        "bg": "#DCFCE7",
+        "on_bg": "#166534",
+        "on_bg_muted": "#15803D"
+      },
+      {
+        "name": "badge_duplicate",
+        "kind": "solid",
+        "bg": "#FEE2E2",
+        "on_bg": "#991B1B",
+        "on_bg_muted": "#B91C1C"
+      },
+      {
+        "name": "badge_large",
+        "kind": "solid",
+        "bg": "#FEF3C7",
+        "on_bg": "#92400E",
+        "on_bg_muted": "#B45309"
+      },
+      {
+        "name": "badge_old",
+        "kind": "solid",
+        "bg": "#F3E8FF",
+        "on_bg": "#6B21A8",
+        "on_bg_muted": "#7E22CE"
+      },
+      {
+        "name": "badge_junk",
+        "kind": "solid",
+        "bg": "#F1F5F9",
+        "on_bg": "#334155",
+        "on_bg_muted": "#475569"
+      }
+    ],
+    "brand_navy": "#14315C",
+    "accent": "#2563EB",
+    "on_accent": "#FFFFFF",
+    "storage_meter": {
+      "used_fill": "#2563EB",
+      "warning_fill": "#F59E0B",
+      "danger_fill": "#DC2626",
+      "track_bg": "#E2E8F0",
+      "recoverable_segment": "#10B981"
+    }
+  },
+  "typography": {
+    "font_family_primary": "Arial, Helvetica, sans-serif",
+    "font_family_mono": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+    "scale_px": {
+      "display": 36,
+      "h1": 28,
+      "h2": 22,
+      "h3": 18,
+      "body": 15,
+      "caption": 13
+    },
+    "rules": {
+      "headings": "font-bold text-[#0F172A] tracking-tight",
+      "top_bar_title": "text-lg font-semibold tracking-normal text-white",
+      "table_header": "text-xs font-semibold text-[#475569] uppercase tracking-wider",
+      "metric_number": "text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A]",
+      "badge_text": "text-xs font-semibold px-2.5 py-0.5 rounded-full",
+      "code_snippet": "font-mono text-xs text-[#334155]"
+    }
+  },
+  "entry_surfaces": {
+    "/": "Institutional dual-pane layout — Navy top header, light blue collapsible sidebar, main dashboard grid with storage quota gauge, quick-scan CTA, 4 diagnostic stat cards, and storage by file type bar breakdown.",
+    "/files": "Filterable file registry with pill chips (All, Duplicates, Large, Old, Junk), responsive data table with multi-select checkboxes, tags, and dynamic floating action summary banner when items are selected.",
+    "/trash": "Dedicated cloud trash inspection table with file path history, trashed timestamp, size, and individual one-click 'Restore' action with undo confirmation toast."
+  },
+  "layout_and_grids": {
+    "shell_structure": {
+      "header": "Fixed top bar h-14 bg-[#14315C] text-white flex items-center justify-between px-6 z-30 shadow-sm",
+      "sidebar": "w-64 bg-[#EFF6FF] border-r border-[#BFDBFE] min-h-[calc(100vh-3.5rem)] p-4 flex flex-col justify-between shrink-0",
+      "main_content": "flex-1 bg-[#F8FAFC] p-6 lg:p-8 overflow-y-auto min-h-[calc(100vh-3.5rem)]"
+    },
+    "dashboard_grid": {
+      "hero_row": "grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8",
+      "quota_card": "lg:col-span-2 bg-white rounded-xl border border-[#E2E8F0] p-6 shadow-sm",
+      "scan_action_card": "bg-gradient-to-br from-[#14315C] to-[#1E3A8A] text-white rounded-xl p-6 shadow-md flex flex-col justify-between",
+      "stats_grid": "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8",
+      "breakdown_row": "grid grid-cols-1 lg:grid-cols-2 gap-6"
+    },
+    "table_container": {
+      "card": "bg-white rounded-xl border border-[#E2E8F0] shadow-sm overflow-hidden",
+      "toolbar": "p-4 border-b border-[#E2E8F0] flex flex-wrap items-center justify-between gap-4 bg-white",
+      "table": "w-full text-left text-sm border-collapse"
+    }
+  },
+  "components": {
+    "top_bar": {
+      "structure": "Logo 'Cloud Clean' in bold + vertical divider + current active page name (e.g. 'Dashboard' or 'My Files')",
+      "right_elements": "Quota indicator badge '100 MB Quota' + Simulated Root 'cloud_storage/' status indicator dot (green active)"
+    },
+    "navigation_sidebar": {
+      "items": [
+        { "name": "Dashboard", "path": "/", "icon": "LayoutDashboard" },
+        { "name": "My Files", "path": "/files?f=all", "icon": "Folder" },
+        { "name": "Duplicates", "path": "/files?f=duplicates", "icon": "Copy" },
+        { "name": "Large Files (≥5MB)", "path": "/files?f=large", "icon": "HardDrive" },
+        { "name": "Old Files (>365d)", "path": "/files?f=old", "icon": "Clock" },
+        { "name": "Junk Files", "path": "/files?f=junk", "icon": "Sparkles" },
+        { "name": "Trash", "path": "/trash", "icon": "Trash2" }
+      ],
+      "footer_info": "Academic Demo: CS-508 Minor Project | SHA-256 Engine"
+    },
+    "storage_meter_widget": {
+      "total_quota_mb": 100,
+      "visuals": "Progress bar showing Used MB / 100 MB with color transition (blue <70MB, amber 70-89MB, red >=90MB). Highlight potential recoverable space in light emerald overlay."
+    },
+    "filter_chips": {
+      "style": "px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors cursor-pointer",
+      "active_style": "bg-[#14315C] text-white border-[#14315C]",
+      "inactive_style": "bg-white text-[#475569] border-[#CBD5E1] hover:bg-[#F1F5F9]"
+    },
+    "selection_banner": {
+      "structure": "Sticky bottom or inline action bar: 'N files selected · X.XX MB can be recovered' + 'Move to Trash' button (red) + 'Deselect All' button (ghost)."
+    },
+    "tag_badges": {
+      "Original": "bg-emerald-100 text-emerald-800 border border-emerald-200",
+      "Duplicate": "bg-rose-100 text-rose-800 border border-rose-200 font-bold",
+      "Large": "bg-amber-100 text-amber-800 border border-amber-200",
+      "Old": "bg-purple-100 text-purple-800 border border-purple-200",
+      "Junk": "bg-slate-100 text-slate-700 border border-slate-300"
+    }
+  },
+  "motion_and_interactions": {
+    "scan_button": "Hover: scale-[1.02] shadow-lg; Active: scale-[0.98]; When scanning: spinning loader icon with 'Analyzing SHA-256 Hashes...'",
+    "table_rows": "Hover: bg-[#F8FAFC]; Selected row: bg-[#EFF6FF]",
+    "stat_cards": "Hover: -translate-y-0.5 shadow-md transition-all duration-150",
+    "trash_action": "Subtle row slide-out / fade-out animation when moved to trash, with Sonner toast notification offering quick undo/view in trash."
+  },
+  "accessibility": {
+    "contrast_assurance": "All text elements meet minimum 4.5:1 contrast ratio against their respective surface backgrounds.",
+    "keyboard_navigation": "Table checkboxes operable via Spacebar, filter chips via Tab/Enter.",
+    "aria_labels": "Clear aria-label for 'Select all files', 'Move selected to trash', 'Restore file', and 'Scan now'."
+  },
+  "test_ids": {
+    "scan_button": "data-testid=\"btn-scan-now\"",
+    "storage_used_text": "data-testid=\"text-storage-used\"",
+    "storage_bar": "data-testid=\"progress-storage-bar\"",
+    "stat_card_total_files": "data-testid=\"stat-scanned-files\"",
+    "stat_card_duplicates": "data-testid=\"stat-duplicate-copies\"",
+    "stat_card_junk": "data-testid=\"stat-junk-files\"",
+    "stat_card_recoverable": "data-testid=\"stat-recoverable-space\"",
+    "filter_chip_all": "data-testid=\"filter-all\"",
+    "filter_chip_duplicates": "data-testid=\"filter-duplicates\"",
+    "filter_chip_large": "data-testid=\"filter-large\"",
+    "filter_chip_old": "data-testid=\"filter-old\"",
+    "filter_chip_junk": "data-testid=\"filter-junk\"",
+    "files_table": "data-testid=\"table-files\"",
+    "select_all_checkbox": "data-testid=\"checkbox-select-all\"",
+    "file_checkbox": "data-testid=\"checkbox-file-row\"",
+    "selection_summary": "data-testid=\"text-selection-summary\"",
+    "move_to_trash_btn": "data-testid=\"btn-move-to-trash\"",
+    "cancel_selection_btn": "data-testid=\"btn-cancel-selection\"",
+    "trash_table": "data-testid=\"table-trash\"",
+    "restore_btn": "data-testid=\"btn-restore-file\""
+  },
+  "instructions_to_main_agent": [
+    "Follow the exact user mandate: Navy (#14315C) top bar displaying 'Cloud Clean | <Current Page>', light-blue (#EFF6FF) sidebar with dark/navy text highlights, clean white card panels, rounded corners (rounded-xl), and Arial typography.",
+    "The application is a final-year CS-508 Minor Project demo: keep the UI clean, intuitive, responsive, and data-focused.",
+    "Implement the SHA-256 duplicate engine logic accurately: keep shortest path as 'Original' and mark identical hash copies as 'Duplicate'.",
+    "Ensure pre-selection logic works smoothly: when user navigates to Duplicates view (/files?f=duplicates), all Duplicate copies should be automatically checked so the user can immediately see recoverable space and one-click 'Move to Trash'.",
+    "Support simulated storage quota of 100 MB with clear breakdown bars (Images, Documents, Videos, Archives, Junk, Other).",
+    "Include empty states with friendly guidance when no files, no duplicates, or no trash items exist.",
+    "Include sonner toasts for Scan Completed, Moved to Trash, and File Restored events."
+  ]
+}

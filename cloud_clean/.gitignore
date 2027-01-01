@@ -1,0 +1,10 @@
+# runtime data (created by seed.py / the app)
+cloud_storage/
+cloud_trash/
+cloudclean.db
+results.json
+
+# python
+__pycache__/
+*.pyc
+.venv/

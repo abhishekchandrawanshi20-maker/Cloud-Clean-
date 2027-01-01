@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cloud Clean | Login</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="login-body">
+  <main class="login-card">
+    <div class="login-brand">Cloud Clean</div>
+    <p class="muted">Sign in to your demo account</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="flash {{ category }}" data-testid="flash-message">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    <form method="post" action="{{ url_for('login') }}" class="login-form">
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" required autofocus data-testid="login-username-input">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" required data-testid="login-password-input">
+      <button type="submit" class="btn block" data-testid="login-submit-button">Sign in</button>
+    </form>
+
+    <p class="muted small">Demo login — username: <code>demo</code> · password: <code>demo123</code></p>
+  </main>
+</body>
+</html>

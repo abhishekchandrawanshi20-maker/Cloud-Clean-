@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <h1>Trash</h1>
+</div>
+
+{% if rows %}
+<div class="card table-card">
+  <p class="muted small pad">Files in Trash are kept in <code>cloud_trash/</code> with their folder path. Nothing is deleted permanently.</p>
+  <table class="files-table" data-testid="trash-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Original path</th>
+        <th>Size</th>
+        <th>Deleted on</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for t in rows %}
+      <tr>
+        <td class="name-cell">{{ t['name'] }}</td>
+        <td class="muted">{{ t['orig_path'] }}</td>
+        <td>{{ t['size']|bytes }}</td>
+        <td class="muted">{{ t['deleted_at'] }}</td>
+        <td class="action-cell">
+          <form method="post" action="{{ url_for('restore', file_id=t['id']) }}">
+            <button type="submit" class="btn small" data-testid="restore-button-{{ t['id'] }}">Restore</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="card empty-state">
+  <h2>Trash is empty</h2>
+  <p class="muted">Files you move to Trash are kept here until you restore them.</p>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <h1>{{ page }}</h1>
+  <nav class="chips">
+    {% for key, (label, _where) in filters.items() %}
+    <a class="chip {{ 'active' if key == current }}" href="{{ url_for('files_page', f=key) }}"
+       data-testid="filter-chip-{{ key }}">{{ label }} ({{ counts[key] }})</a>
+    {% endfor %}
+  </nav>
+</div>
+
+<form method="post" action="{{ url_for('trash_files') }}" id="trash-form" class="files-form">
+  <input type="hidden" name="next" value="{{ request.full_path }}">
+
+  {% if rows %}
+  <div class="card table-card">
+    <table class="files-table" data-testid="files-table">
+      <thead>
+        <tr>
+          <th><input type="checkbox" id="select-all" aria-label="Select all files" data-testid="select-all-checkbox"></th>
+          <th>Name</th>
+          <th>Folder</th>
+          <th>Size</th>
+          <th>Modified</th>
+          <th>Tags</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for f in rows %}
+        <tr>
+          <td>
+            <input type="checkbox" class="row-check" name="ids" value="{{ f['id'] }}"
+                   data-size="{{ f['size'] }}" aria-label="Select {{ f['name'] }}"
+                   data-testid="file-checkbox-{{ f['id'] }}"
+                   {{ 'checked' if current == 'duplicates' and f['is_duplicate'] }}>
+          </td>
+          <td class="name-cell">{{ f['name'] }}</td>
+          <td class="muted">{{ f['folder'] or '—' }}</td>
+          <td>{{ f['size']|bytes }}</td>
+          <td class="muted">{{ f['modified'][:10] }}</td>
+          <td class="tags-cell">
+            {% if f['sha256'] in dup_hashes %}
+            <span class="badge {{ 'dup' if f['is_duplicate'] else 'orig' }}">{{ 'Duplicate' if f['is_duplicate'] else 'Original' }}</span>
+            {% endif %}
+            {% if f['is_large'] %}<span class="badge large">Large</span>{% endif %}
+            {% if f['is_old'] %}<span class="badge old">Old</span>{% endif %}
+            {% if f['is_junk'] %}<span class="badge junk">Junk</span>{% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="card empty-state">
+    <h2>Nothing here</h2>
+    <p class="muted">No files match this filter — a scan fills this list.</p>
+  </div>
+  {% endif %}
+
+  <div class="selection-bar" id="selection-bar" data-testid="selection-bar">
+    <span id="selection-summary" data-testid="selection-summary">0 files selected · 0 B can be recovered</span>
+    <div class="selection-actions">
+      <button type="button" class="btn ghost" id="cancel-selection" data-testid="cancel-selection-button">Cancel</button>
+      <button type="submit" class="btn danger" id="move-to-trash" data-testid="move-to-trash-button" disabled>Move to Trash</button>
+    </div>
+  </div>
+</form>
+{% endblock %}
